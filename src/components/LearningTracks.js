@@ -71,15 +71,15 @@ const LearningTracks = () => {
               <p className="text-gray-400 mb-4">
                 {track.description}
               </p>
-              <a 
-                href="#" 
+              <button 
                 className={`${track.textColor} font-medium ${track.linkHover} flex items-center`}
+                onClick={() => alert(`Coming soon: ${track.linkText}`)}
               >
                 {track.linkText}
                 <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
                 </svg>
-              </a>
+              </button>
             </div>
           ))}
         </div>

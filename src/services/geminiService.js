@@ -1,5 +1,5 @@
 // Gemini API Service
-const API_KEY = "AIzaSyB8rr75fTrpg18JVEA3zZuU8YuO-k5KHL8"; // Add your Gemini API key here
+const API_KEY = process.env.REACT_APP_GEMINI_API_KEY || "";
 const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent?key=${API_KEY}`;
 
 /**
@@ -7,7 +7,7 @@ const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-
  */
 export async function callGemini(userQuery, systemPrompt, maxRetries = 3) {
   if (!API_KEY) {
-    return "Error: Please configure your Gemini API key in the service file.";
+    return "Error: Please configure your Gemini API key in the REACT_APP_GEMINI_API_KEY environment variable.";
   }
 
   const payload = {

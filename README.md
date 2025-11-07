@@ -19,11 +19,11 @@ A modern, responsive React.js application for cybersecurity training with integr
 ## Setup Instructions
 
 ### Prerequisites
-- Node.js (version 14 or higher)
+- Node.js (version 16 or higher)
 - npm or yarn package manager
 - Gemini API key from Google
 
-### Installation
+### Local Development
 
 1. **Clone or navigate to the project directory:**
    ```bash
@@ -36,10 +36,13 @@ A modern, responsive React.js application for cybersecurity training with integr
    ```
 
 3. **Configure your Gemini API key:**
-   - Open `src/services/geminiService.js`
-   - Replace the empty `API_KEY` variable with your actual Gemini API key:
-     ```javascript
-     const API_KEY = "your-gemini-api-key-here";
+   - Copy `.env.example` to `.env`:
+     ```bash
+     cp .env.example .env
+     ```
+   - Edit `.env` and add your Gemini API key:
+     ```
+     REACT_APP_GEMINI_API_KEY=your-actual-gemini-api-key
      ```
 
 4. **Start the development server:**
@@ -49,6 +52,24 @@ A modern, responsive React.js application for cybersecurity training with integr
 
 5. **Open your browser:**
    Navigate to `http://localhost:3000` to view the application.
+
+### Deployment to Vercel
+
+1. **Push your code to GitHub** (make sure `.env` is in `.gitignore`)
+
+2. **Connect to Vercel:**
+   - Go to [vercel.com](https://vercel.com)
+   - Import your GitHub repository
+
+3. **Configure Environment Variables:**
+   - In Vercel dashboard, go to your project settings
+   - Add environment variable:
+     - Key: `REACT_APP_GEMINI_API_KEY`
+     - Value: Your actual Gemini API key
+
+4. **Deploy:**
+   - Vercel will automatically deploy when you push to main branch
+   - Manual deploy: `npx vercel --prod`
 
 ## Project Structure
 
