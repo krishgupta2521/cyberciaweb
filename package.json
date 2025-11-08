@@ -43,6 +43,5 @@
   },
   "engines": {
     "node": "20.x"
-  },
-  "postinstall": "chmod -R 755 node_modules/.bin || true"
+  }
 }
